@@ -2,6 +2,7 @@ package com.example.firstapi;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -12,8 +13,15 @@ public class Hello {
         return "Hello KhushGopi!";
     }
 
+    StudentService service;
+    Hello(StudentService service){
+        this.service = service;
+    }
     @GetMapping("/Khushleen")
     public Student getStudent(){
-        return new Student("Khushleen",19);
+        return service.getStudent();
     }
+
+    @GetMapping("/students/{id}")
+    public Student getStudent(@PathVariable int id){return service.getStudent(id);}
 }
