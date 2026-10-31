@@ -1,0 +1,71 @@
+:root{
+    --main-backgroung-color: #232393;
+    --text-color: wheat;
+    --container-background-color: #1b1b65;
+}
+
+body{
+    background-color: var(--main-backgroung-color);
+    color: var(--text-color);
+}
+.text-center{
+    text-align: center;
+}
+.text-right{
+    text-align: right;
+}
+
+.main-heading{
+    font-size: 4rem;
+    text-shadow: 3px 1px black;
+}
+#search-box{
+    font-size: 1rem;
+    padding: 4px;
+    width: 50vw;
+    color: var(--main-backgroung-color);
+}
+.search-box-div{
+    justify-content: center;
+    margin: 4vh;
+}
+.description{
+    width: 40vw;
+    margin: auto;
+    font-size: 1.2rem;
+}
+.flex{
+    display: flex;
+}
+.container{
+    background-color: var(--container-background-color);
+    margin: 20px 0px 0px 0px;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.moviePoster{
+    height: 200px;
+    width: 200px;
+    object-fit: contain;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--container-background-color);
+    font-size: xx-large;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+
+    border: 2px solid black;
+    border-radius: 20px;
+    margin: 10px;
+    background-color: var(--main-backgroung-color);
+    padding: 10px;
+    width: 20vw;
+}
