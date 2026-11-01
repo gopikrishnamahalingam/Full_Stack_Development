@@ -53,8 +53,14 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--container-background-color);
+    /* background-color: var(--container-background-color); */
     font-size: xx-large;
+}
+.heart{
+    
+}
+.movieFallBackPoster{
+    background-color: var(--container-background-color);
 }
 .card{
     display: flex;

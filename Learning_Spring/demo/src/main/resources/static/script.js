@@ -9,28 +9,29 @@ async function getData() {
         throw new Error();
     }
     const object = await response.json();
-    // console.log(data);
     updateMovies(object.data);
     updateDom(movies);
 }
 
 function updateMovies(data) {
-    // console.log(data);
-
     data.forEach(movie => {
         movies.push(movie);
     });
+    const obc = {
+        poster_path: "https://image.tmdb.org/t/p/original"
+    }
+    const obdc = {
+        original_title: "Gopi Khush"
+    }
+    movies.push(obc);
+    movies.push(obdc);
 
-    // container.style.backgroundColor = "red";
 }
 function updateDom(movies) {
-    // console.log(movies);
     movies.forEach((movie) => {
         addMovieToDom(createCard(movie));
-        // console.log(movie);
 
     })
-    // console.log("1234");
 }
 function addMovieToDom(movieCard) {
     container.append(movieCard);
@@ -48,45 +49,55 @@ function imagePosterCreation(movie) { // Fallback for Image
         //     }
         //     return a;
         // }
-        return movie.original_title.toUpperCase().slice(0,1);
+        return movie.original_title.toUpperCase().slice(0, 1);
     } else {
-        return "Un";
+        return "?";
     }
 }
 function createCard(movie) {
     const card = document.createElement("div");
     card.dataset.id = movie.movie_id || 0;
     card.classList.add("card");
+
+    const heart = document.createElement("div");
+    // heart.src = "images/heart.svg";
+    // heart.alt = "heart";
+    // heart.height = 20;
+    // heart.fill= "blue";
+    heart.textContent="♡";
+    heart.addEventListener("click",()=>{
+        changeHeart(heart);
+    })
+    card.append(heart);
+
     const movieName = document.createElement("h3");
     movieName.textContent = (movie.original_title) ? ` ${movie.original_title}` : `Unknown`;
+
     const movieImage = document.createElement("div");
-    let imageAvailable = false;
-    if(movie.poster_path){
-        try{
-            const poster = document.createElement("img");
-            poster.classList.add("moviePoster");
-            poster.src = movie.poster_path;
-            movieImage.append(poster);
-            imageAvailable = true;
-        }catch(e){
-            console.log(e.message);
-        }
-    }
-    if(!imageAvailable){
+    const poster = document.createElement("img");
+    poster.classList.add("moviePoster");
+    poster.src = movie.poster_path;
+    poster.alt = movieName.textContent;
+    movieImage.append(poster);
+    poster.addEventListener("error", () => {
+        poster.remove();
         movieImage.textContent = imagePosterCreation(movie);
         movieImage.classList.add("moviePoster");
-    }
+        movieImage.classList.add("movieFallBackPoster");
+    })
+
     const movieOverview = document.createElement("div");
     movieOverview.textContent = (movie.overview) ? `Overview: ${movie.overview}` : "";
-    // console.log(movie.movie_id)
-    // console.log(movie.original_title)
-    // console.log(movie.poster_path)
-    // console.log(movie.overview)
+
     card.append(movieName, movieImage, movieOverview);
-    // console.log(card);
     return card;
 }
 
+
 getData().catch((e) => {
+    // reset button?
     console.log(e.message);
 })
+function changeHeart(heart){
+    heart.textContent = (heart.textContent === "♡")? "❤️" : "♡";
+}
