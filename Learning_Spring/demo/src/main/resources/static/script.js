@@ -1,7 +1,14 @@
 let pageNumber = 1;
 const movies = [];
 const container = document.querySelector(".container");
+const message = document.querySelector(".message");
+const loadMore = document.querySelector(".loadMore");
+const searchBox = document.querySelector("#search-box");
 
+loadMore.addEventListener("click", () => {
+    apiToDom();
+    pageNumber++;
+})
 
 async function getData() {
     const response = await fetch(`https://jsonfakery.com/movies/paginated?page=${pageNumber}`);
@@ -9,23 +16,33 @@ async function getData() {
         throw new Error();
     }
     const object = await response.json();
+    return object;
+}
+async function apiToDom() {
+    message.classList.remove("none");
+    message.textContent = "Loading...";
+    loadMore.classList.add("none");
+
+    const object = await getData();
+
     updateMovies(object.data);
-    updateDom(movies);
+    message.classList.add("none");
+    updateDom(object.data);
+    loadMore.classList.remove("none");
 }
 
 function updateMovies(data) {
     data.forEach(movie => {
         movies.push(movie);
     });
-    const obc = {
-        poster_path: "https://image.tmdb.org/t/p/original"
-    }
-    const obdc = {
-        original_title: "Gopi Khush"
-    }
-    movies.push(obc);
-    movies.push(obdc);
-
+    // const obc = {
+    //     poster_path: "https://image.tmdb.org/t/p/original"
+    // }
+    // const obdc = {
+    //     original_title: "Gopi Khush"
+    // }
+    // movies.push(obc);
+    // movies.push(obdc);
 }
 function updateDom(movies) {
     movies.forEach((movie) => {
@@ -34,7 +51,8 @@ function updateDom(movies) {
     })
 }
 function addMovieToDom(movieCard) {
-    container.append(movieCard);
+    container.insertAdjacentElement("beforeend",movieCard);
+    // loadMore.insertAdjacentElement("beforebegin",movieCard);
 }
 function imagePosterCreation(movie) { // Fallback for Image 
     if (movie.original_title) {
@@ -59,19 +77,23 @@ function createCard(movie) {
     card.dataset.id = movie.movie_id || 0;
     card.classList.add("card");
 
-    const heart = document.createElement("div");
+    const heart = document.createElement("button");
+    heart.classList.add("heartIcon");
     // heart.src = "images/heart.svg";
     // heart.alt = "heart";
     // heart.height = 20;
     // heart.fill= "blue";
-    heart.textContent="♡";
-    heart.addEventListener("click",()=>{
+    // heart.textContent="♡";
+    heart.textContent = "🤍"
+    // heart.src = "images/heart.jpg"
+    heart.addEventListener("click", () => {
         changeHeart(heart);
     })
     card.append(heart);
 
     const movieName = document.createElement("h3");
     movieName.textContent = (movie.original_title) ? ` ${movie.original_title}` : `Unknown`;
+    movieName.classList.add("movieName");
 
     const movieImage = document.createElement("div");
     const poster = document.createElement("img");
@@ -94,10 +116,13 @@ function createCard(movie) {
 }
 
 
-getData().catch((e) => {
+apiToDom().catch((e) => {
     // reset button?
+    message.textContent = "Fail to Load! Retry?"
     console.log(e.message);
 })
-function changeHeart(heart){
-    heart.textContent = (heart.textContent === "♡")? "❤️" : "♡";
+function changeHeart(heart) {
+    heart.textContent = (heart.textContent === "🤍") ? "❤️" : "🤍";
 }
+
+searchBox

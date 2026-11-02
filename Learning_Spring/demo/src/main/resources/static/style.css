@@ -37,11 +37,19 @@ body{
 .flex{
     display: flex;
 }
+.loadMore{
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+}   
+.none{
+    display: none;
+}
 .container{
     background-color: var(--container-background-color);
     margin: 20px 0px 0px 0px;
     border-radius: 20px;
-    padding: 20px;
+    padding: 30px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -56,13 +64,21 @@ body{
     /* background-color: var(--container-background-color); */
     font-size: xx-large;
 }
-.heart{
-    
+.movieName{
+    width: 80%;
+}
+.heartIcon{
+    position: absolute;
+    height: 20px;
+    right: 10px;
+    background-color: transparent;
+    border: 2px solid transparent;
 }
 .movieFallBackPoster{
     background-color: var(--container-background-color);
 }
 .card{
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
