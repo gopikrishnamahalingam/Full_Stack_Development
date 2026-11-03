@@ -125,4 +125,18 @@ function changeHeart(heart) {
     heart.textContent = (heart.textContent === "🤍") ? "❤️" : "🤍";
 }
 
-searchBox
+// Search Function (Still under testing)
+searchBox.addEventListener("selectionchange",(e)=>{
+    const searchValue = searchBox.value.toLowerCase();
+    container.innerHTML ="";
+    container.append(message);
+    const filteredMovies = [...movies].filter((a)=>a.original_title.toLowerCase().includes(searchValue));
+    if(filteredMovies.length == 0){
+        message.classList.remove("none");
+        message.textContent = "No matching results. Try anything else or Load More!"
+    }
+    else{
+        message.classList.add("none");
+        updateDom(filteredMovies);
+    }
+})
