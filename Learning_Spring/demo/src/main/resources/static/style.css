@@ -25,6 +25,9 @@ body{
     width: 50vw;
     color: var(--main-backgroung-color);
 }
+.btn{
+    
+}
 .search-box-div{
     justify-content: center;
     margin: 4vh;
@@ -90,4 +93,11 @@ body{
     background-color: var(--main-backgroung-color);
     padding: 10px;
     width: 20vw;
+    /* transition: 2s linear ; */
+}
+.cardOnClick{
+    /* background-color: red; */
+    /* tra */
+    transition: 2s linear ;
+    transform: rotateY(180deg);
 }

@@ -9,7 +9,21 @@ loadMore.addEventListener("click", () => {
     apiToDom();
     pageNumber++;
 })
+function addFunctionalities(){
+    const functionalitiesDiv = document.querySelector(".functionalities");
+    const retryBtn = document.createElement("button");
+    retryBtn.classList.add("btn");
+    retryBtn.textContent = "Retry";
+    retryBtn.addEventListener("click",()=>{
+        xyz();
+    })
+    functionalitiesDiv.append(retryBtn);
+    // const randomMovieBtn = document.createElement("button");
+    // randomMovieBtn.classList.add("btn");
+    // randomMovieBtn.addEventListener("click",()=>{
 
+    // })
+}
 async function getData() {
     const response = await fetch(`https://jsonfakery.com/movies/paginated?page=${pageNumber}`);
     if (!response.ok) {
@@ -24,6 +38,9 @@ async function apiToDom() {
     loadMore.classList.add("none");
 
     const object = await getData();
+
+    console.log(object);
+
 
     updateMovies(object.data);
     message.classList.add("none");
@@ -51,7 +68,7 @@ function updateDom(movies) {
     })
 }
 function addMovieToDom(movieCard) {
-    container.insertAdjacentElement("beforeend",movieCard);
+    container.insertAdjacentElement("beforeend", movieCard);
     // loadMore.insertAdjacentElement("beforebegin",movieCard);
 }
 function imagePosterCreation(movie) { // Fallback for Image 
@@ -77,6 +94,15 @@ function createCard(movie) {
     card.dataset.id = movie.movie_id || 0;
     card.classList.add("card");
 
+    createFrontCard(card,movie);
+    createBackCard(card,movie);
+    card.addEventListener("click", () => {
+        addDetails(card);
+    })
+    return card;
+}
+// Motion reduced preference
+function createFrontCard(card, movie) {
     const heart = document.createElement("button");
     heart.classList.add("heartIcon");
     // heart.src = "images/heart.svg";
@@ -108,35 +134,99 @@ function createCard(movie) {
         movieImage.classList.add("movieFallBackPoster");
     })
 
+
     const movieOverview = document.createElement("div");
     movieOverview.textContent = (movie.overview) ? `Overview: ${movie.overview}` : "";
 
     card.append(movieName, movieImage, movieOverview);
-    return card;
 }
+function createBackCard(card,movie) {
+    
+}
+// function addDetails(card){
+//     const movie = movies.find((a) => a.movie_id === Number(card.dataset.id));
+//     console.log(movie);
+//     card.classList.toggle("cardOnClick");
+//     if(card.classList.contains("cardOnClick")){
+//         card.innerHTML = "";
+//         const moviePopularity = document.createElement("div");
+//         moviePopularity.textContent = (movie.popularity)? `Popularity: ${movie.popularity}`: "None";
 
 
-apiToDom().catch((e) => {
-    // reset button?
-    message.textContent = "Fail to Load! Retry?"
-    console.log(e.message);
-})
+//         card.append(moviePopularity);
+
+//     }else{
+//         card.innerHTML = "";
+//             const heart = document.createElement("button");
+//     heart.classList.add("heartIcon");
+//     // heart.src = "images/heart.svg";
+//     // heart.alt = "heart";
+//     // heart.height = 20;
+//     // heart.fill= "blue";
+//     // heart.textContent="♡";
+//     heart.textContent = "🤍"
+//     // heart.src = "images/heart.jpg"
+//     heart.addEventListener("click", () => {
+//         changeHeart(heart);
+//     })
+//     card.append(heart);
+
+//     const movieName = document.createElement("h3");
+//     movieName.textContent = (movie.original_title) ? ` ${movie.original_title}` : `Unknown`;
+//     movieName.classList.add("movieName");
+
+//     const movieImage = document.createElement("div");
+//     const poster = document.createElement("img");
+//     poster.classList.add("moviePoster");
+//     poster.src = movie.poster_path;
+//     poster.alt = movieName.textContent;
+//     movieImage.append(poster);
+//     poster.addEventListener("error", () => {
+//         poster.remove();
+//         movieImage.textContent = imagePosterCreation(movie);
+//         movieImage.classList.add("moviePoster");
+//         movieImage.classList.add("movieFallBackPoster");
+//     })
+
+
+//     const movieOverview = document.createElement("div");
+//     movieOverview.textContent = (movie.overview) ? `Overview: ${movie.overview}` : "";
+
+//     card.append(movieName, movieImage, movieOverview);
+//     }
+
+// }
+
+addFunctionalities();
+function xyz(){ // viable name
+    clearDom(container, message);
+    apiToDom().catch((e) => {
+        // reset button?
+        message.textContent = "Fail to Load! Retry?"
+        console.log(e.message);
+    })
+};
+function clearDom(container, message){
+     container.innerHTML = "";
+    container.append(message);
+}
+xyz();
 function changeHeart(heart) {
     heart.textContent = (heart.textContent === "🤍") ? "❤️" : "🤍";
 }
 
 // Search Function (Still under testing)
-searchBox.addEventListener("selectionchange",(e)=>{
-    const searchValue = searchBox.value.toLowerCase();
-    container.innerHTML ="";
-    container.append(message);
-    const filteredMovies = [...movies].filter((a)=>a.original_title.toLowerCase().includes(searchValue));
-    if(filteredMovies.length == 0){
+searchBox.addEventListener("selectionchange", (e) => {
+    const searchValue = searchBox.value.toLowerCase().trim();
+   clearDom(container, message);
+    const filteredMovies = [...movies].filter((a) => a.original_title.toLowerCase().includes(searchValue));
+    if (filteredMovies.length == 0) {
         message.classList.remove("none");
         message.textContent = "No matching results. Try anything else or Load More!"
     }
-    else{
+    else {
         message.classList.add("none");
         updateDom(filteredMovies);
     }
 })
+// error after successful? msg have none or not?
