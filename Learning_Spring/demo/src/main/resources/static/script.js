@@ -9,15 +9,21 @@ loadMore.addEventListener("click", () => {
     apiToDom();
     pageNumber++;
 })
-function addFunctionalities(){
+function addFunctionalities() {
     const functionalitiesDiv = document.querySelector(".functionalities");
     const retryBtn = document.createElement("button");
     retryBtn.classList.add("btn");
     retryBtn.textContent = "Retry";
-    retryBtn.addEventListener("click",()=>{
+    retryBtn.addEventListener("click", () => {
         xyz();
     })
-    functionalitiesDiv.append(retryBtn);
+    const shuffleBtn = document.createElement("button");
+    shuffleBtn.classList.add("btn");
+    shuffleBtn.textContent = "Shuffle Truffle";
+    shuffleBtn.addEventListener("click", () => {
+        shuffleTruffle();
+    })
+    functionalitiesDiv.append(retryBtn, shuffleBtn);
     // const randomMovieBtn = document.createElement("button");
     // randomMovieBtn.classList.add("btn");
     // randomMovieBtn.addEventListener("click",()=>{
@@ -94,8 +100,8 @@ function createCard(movie) {
     card.dataset.id = movie.movie_id || 0;
     card.classList.add("card");
 
-    createFrontCard(card,movie);
-    createBackCard(card,movie);
+    createFrontCard(card, movie);
+    createBackCard(card, movie);
     card.addEventListener("click", () => {
         addDetails(card);
     })
@@ -140,8 +146,8 @@ function createFrontCard(card, movie) {
 
     card.append(movieName, movieImage, movieOverview);
 }
-function createBackCard(card,movie) {
-    
+function createBackCard(card, movie) {
+
 }
 // function addDetails(card){
 //     const movie = movies.find((a) => a.movie_id === Number(card.dataset.id));
@@ -198,7 +204,7 @@ function createBackCard(card,movie) {
 // }
 
 addFunctionalities();
-function xyz(){ // viable name
+function xyz() { // viable name
     clearDom(container, message);
     apiToDom().catch((e) => {
         // reset button?
@@ -206,8 +212,8 @@ function xyz(){ // viable name
         console.log(e.message);
     })
 };
-function clearDom(container, message){
-     container.innerHTML = "";
+function clearDom(container, message) {
+    container.innerHTML = "";
     container.append(message);
 }
 xyz();
@@ -215,10 +221,28 @@ function changeHeart(heart) {
     heart.textContent = (heart.textContent === "🤍") ? "❤️" : "🤍";
 }
 
+function shuffleTruffle() {
+    
+    clearDom(container, message);
+    updateDom(shuffleArray(movies));
+}
+// Fisher Yates Algorithm
+function shuffleArray(array) {
+    shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i+1));
+
+        const elememt = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = elememt;
+    }
+    return shuffled;
+}
+
 // Search Function (Still under testing)
 searchBox.addEventListener("selectionchange", (e) => {
     const searchValue = searchBox.value.toLowerCase().trim();
-   clearDom(container, message);
+    clearDom(container, message);
     const filteredMovies = [...movies].filter((a) => a.original_title.toLowerCase().includes(searchValue));
     if (filteredMovies.length == 0) {
         message.classList.remove("none");
