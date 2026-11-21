@@ -23,7 +23,19 @@ function addFunctionalities() {
     shuffleBtn.addEventListener("click", () => {
         shuffleTruffle();
     })
-    functionalitiesDiv.append(retryBtn, shuffleBtn);
+    const sortBtn = document.createElement("select");
+    sortBtn.classList.add("btn");
+    const sortySort = document.createElement("option");
+    sortySort.textContent = "Sorty sort";
+    const sortAZ = document.createElement("option");
+    sortAZ.textContent = "Names A-Z";
+    const sortZA = document.createElement("option");
+    sortZA.textContent = "Names Z-A";
+    sortBtn.append(sortySort, sortAZ, sortZA);
+    sortBtn.addEventListener("click", () => {
+        sortySort();
+    })
+    functionalitiesDiv.append(retryBtn, shuffleBtn, sortBtn);
     // const randomMovieBtn = document.createElement("button");
     // randomMovieBtn.classList.add("btn");
     // randomMovieBtn.addEventListener("click",()=>{
@@ -237,6 +249,10 @@ function shuffleArray(array) {
         shuffled[j] = elememt;
     }
     return shuffled;
+}
+
+function sortySort(){
+
 }
 
 // Search Function (Still under testing)
