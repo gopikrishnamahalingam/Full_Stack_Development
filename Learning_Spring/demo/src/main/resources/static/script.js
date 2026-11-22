@@ -25,15 +25,15 @@ function addFunctionalities() {
     })
     const sortBtn = document.createElement("select");
     sortBtn.classList.add("btn");
-    const sortySort = document.createElement("option");
-    sortySort.textContent = "Sorty sort";
+    const sortText = document.createElement("option");
+    sortText.textContent = "Sorty sort";
     const sortAZ = document.createElement("option");
     sortAZ.textContent = "Names A-Z";
     const sortZA = document.createElement("option");
     sortZA.textContent = "Names Z-A";
-    sortBtn.append(sortySort, sortAZ, sortZA);
-    sortBtn.addEventListener("click", () => {
-        sortySort();
+    sortBtn.append(sortText, sortAZ, sortZA);
+    sortBtn.addEventListener("change", (e) => {
+        sortySort(e);
     })
     functionalitiesDiv.append(retryBtn, shuffleBtn, sortBtn);
     // const randomMovieBtn = document.createElement("button");
@@ -234,7 +234,6 @@ function changeHeart(heart) {
 }
 
 function shuffleTruffle() {
-    
     clearDom(container, message);
     updateDom(shuffleArray(movies));
 }
@@ -251,8 +250,28 @@ function shuffleArray(array) {
     return shuffled;
 }
 
-function sortySort(){
-
+function sortySort(e){
+    // console.log(e.target);
+    const value = e.target.value;
+    // console.log(value);
+    switch (value) {
+        case "Names A-Z":{
+            clearDom(container, message);
+            updateDom([...movies].sort((a,b) => a.original_title.toLowerCase().localeCompare(b.original_title.toLowerCase())));
+            break;
+        }
+        case "Names Z-A":{
+            clearDom(container, message);
+            updateDom([...movies].sort((a,b) => b.original_title.toLowerCase().localeCompare(a.original_title.toLowerCase())));
+            break;
+        }
+        default: {
+            clearDom(container, message);
+            updateDom(movies);
+        }
+    }
+    
+    
 }
 
 // Search Function (Still under testing)
