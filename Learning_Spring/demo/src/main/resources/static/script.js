@@ -31,7 +31,9 @@ function addFunctionalities() {
     sortAZ.textContent = "Names A-Z";
     const sortZA = document.createElement("option");
     sortZA.textContent = "Names Z-A";
-    sortBtn.append(sortText, sortAZ, sortZA);
+    const sortMVR = document.createElement("option");
+    sortMVR.textContent = "Most Vote Ratings";
+    sortBtn.append(sortText, sortAZ, sortZA, sortMVR);
     sortBtn.addEventListener("change", (e) => {
         sortySort(e);
     })
@@ -263,6 +265,11 @@ function sortySort(e){
         case "Names Z-A":{
             clearDom(container, message);
             updateDom([...movies].sort((a,b) => b.original_title.toLowerCase().localeCompare(a.original_title.toLowerCase())));
+            break;
+        }
+        case "Most Vote Ratings":{
+            clearDom(container, message);
+            updateDom([...movies].sort((a,b) => b.vote_average - a.vote_average));
             break;
         }
         default: {
