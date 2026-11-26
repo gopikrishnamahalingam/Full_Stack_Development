@@ -37,12 +37,13 @@ function addFunctionalities() {
     sortBtn.addEventListener("change", (e) => {
         sortySort(e);
     })
-    functionalitiesDiv.append(retryBtn, shuffleBtn, sortBtn);
-    // const randomMovieBtn = document.createElement("button");
-    // randomMovieBtn.classList.add("btn");
-    // randomMovieBtn.addEventListener("click",()=>{
-
-    // })
+    const randomMovieBtn = document.createElement("button");
+    randomMovieBtn.classList.add("btn");
+    randomMovieBtn.textContent = "Arbitrary Movie";
+    randomMovieBtn.addEventListener("click",()=>{
+        randomMovie();
+    })
+    functionalitiesDiv.append(retryBtn, shuffleBtn,sortBtn, randomMovieBtn);
 }
 async function getData() {
     const response = await fetch(`https://jsonfakery.com/movies/paginated?page=${pageNumber}`);
@@ -276,11 +277,22 @@ function sortySort(e){
             clearDom(container, message);
             updateDom(movies);
         }
-    }
-    
-    
+    }   
 }
-
+function randomMovie(){
+    const selectedRandomMovie = getRandomMovie();
+    // console.log(selectedRandomMovie.movie_id);
+    // console.log(selectedRandomMovie.original_title);
+    
+    const randomCard = document.querySelector(`[data-id="${selectedRandomMovie.movie_id}"]`);
+    randomCard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    })
+}
+function getRandomMovie(){
+    return movies[Math.floor(Math.random()*movies.length)];
+}
 // Search Function (Still under testing)
 searchBox.addEventListener("selectionchange", (e) => {
     const searchValue = searchBox.value.toLowerCase().trim();
