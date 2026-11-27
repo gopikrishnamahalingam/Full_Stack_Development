@@ -162,6 +162,8 @@ function createFrontCard(card, movie) {
     card.append(movieName, movieImage, movieOverview);
 }
 function createBackCard(card, movie) {
+    const moviePopularity = document.createElement("div");
+    moviePopularity.textContent = "Popularity: "+ (movie.popularity)? `${movie.popularity}`: "None";
 
 }
 // function addDetails(card){

@@ -26,7 +26,8 @@ body{
     color: var(--main-backgroung-color);
 }
 .btn{
-    
+    min-width: 100px;
+    text-align: left;
 }
 .search-box-div{
     justify-content: center;
